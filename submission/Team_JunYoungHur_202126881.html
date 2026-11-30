@@ -100,7 +100,6 @@
   <nav aria-label="페이지 목차">
     <ul>
       <li><a href="#overview">Challenge 개요</a></li>
-      <li><a href="#changes">중간 제출과 달라진 점</a></li>
       <li><a href="#task">Task 정의</a></li>
       <li><a href="#dataset">Dataset</a></li>
       <li><a href="#evaluation">Evaluation</a></li>
@@ -123,30 +122,8 @@
         <li>두 번째 코퍼스에 진짜와 가짜를 모두 만들어, 오경보와 미탐지를 같은 코퍼스 안에서 봅니다.</li>
         <li>탐지기를 바꿔도 결론이 유지되는지 두 가지 기준 모델로 확인합니다.</li>
       </ul>
+      <p>최근 채택된 연구들도 같은 방향을 가리킵니다. 고정 SSL 특징과 로지스틱 회귀만으로 데이터셋 사이 일반화가 좋아진다는 보고 (Pascu et al., Interspeech 2024), 일반화 격차는 새 자료가 &quot;어려워서&quot; 가 아니라 &quot;달라서&quot; 생긴다는 분석 (Müller et al., Interspeech 2024), 코덱 자료로 학습해야 음성 언어모델의 합성을 잡는다는 보고 (Xie et al., ISCSLP 2024), 공개 탐지기가 한국어 TTS 를 고정 임계값에서 거의 걸러내지 못한다는 보고 (Borodin et al., Interspeech 2026) 가 있습니다. 한국어는 다국어 데이터셋 (MLAAD, SpeechFake, LRLspoof) 의 일부로 들어 있고, 확인한 범위에서 한국어 전용 벤치마크는 찾지 못했습니다.</p>
       <p class="note">새로운 탐지 방법을 제안하지 않습니다. 기존 대회의 평가 방식을 따라 한국어에서 작게 재현한 측정입니다.</p>
-    </section>
-
-    <section id="changes">
-      <h2>중간 제출과 달라진 점</h2>
-      <p>중간 제출은 진짜 녹음을 보코더로 다시 합성한 것을 가짜로 두고, 못 본 보코더 1종 (BigVGAN) 의 결과로 일반화를 말했습니다. 발표에서 받은 지적은 세 가지였습니다. 보코더 재합성으로는 실제 합성 음성을 판단할 수 없다, 못 본 보코더 하나로는 아무것도 말할 수 없다, 압축했다 푼 음성도 &quot;AI 가 만든 것&quot; 이냐. 세 지적을 모두 받아들여 설계를 바꿨습니다.</p>
-      <div class="tbl"><table><thead><tr><th>항목</th><th>중간</th><th>기말</th></tr></thead><tbody>
-<tr><td>가짜의 정의</td><td>진짜 녹음을 보코더로 다시 합성한 것</td><td>TTS 와 음성 변환 시스템이 만든 음성 5종. 보코더와 코덱 통과는 진짜에 적용해도 진짜로 남는 처리로 분리</td></tr>
-<tr><td>처음 보는 생성기</td><td>BigVGAN 1종</td><td>5종을 하나씩 빼고 학습. 평균과 최악을 함께 보고</td></tr>
-<tr><td>진짜 음성</td><td>Zeroth-Korean 하나</td><td>Zeroth-Korean + FLEURS 한국어 (다른 코퍼스의 진짜와 가짜)</td></tr>
-<tr><td>기준 모델</td><td>영어로 학습된 AASIST 를 그대로 적용 (학습 없음)</td><td>챌린지 자료로 학습한 XLS-R 두 가지 (고정 특징, 미세 조정)</td></tr>
-<tr><td>주 지표</td><td>EER</td><td>dev 에서 고정한 임계값의 미탐지율과 오경보율. EER 은 보조</td></tr>
-<tr><td>통계</td><td>한 번 실행</td><td>seed 3개, 화자 단위 부트스트랩 구간, 채점 전에 적은 가설</td></tr>
-<tr><td>생성물 검증</td><td>비음향 통계 4개의 단독 EER</td><td>통계 8개의 단독 EER + 음성 인식 글자 오류율</td></tr>
-</tbody></table></div>
-      <h3>주장의 강도를 낮춘 부분</h3>
-      <div class="tbl"><table><thead><tr><th>중간 제출의 서술</th><th>기말의 서술</th></tr></thead><tbody>
-<tr><td>보이스피싱을 판별하는 기술이 필요하다는 것을 배경으로 두고, 그 탐지를 측정하는 것처럼 읽힘</td><td>보이스피싱은 동기일 뿐이다. 전화 환경, 실제 범죄 음성은 측정하지 않았다</td></tr>
-<tr><td>한국어 전용 공개 벤치마크는 없었다</td><td>찾지 못했다. MLAAD 에 한국어 TTS 음성 30.2시간이 있다 (한국어 진짜 음성은 없음)</td></tr>
-<tr><td>못 본 합성기 1종의 결과로 &quot;합성기가 바뀌면 탐지기가 완전히 무력해질 수 있다&quot;</td><td>5종 중 4종은 빼도 0~2% 만 놓치고, 1종 (Qwen3-TTS) 은 거의 전부 놓친다. 5종 밖에 대해서는 말하지 않는다</td></tr>
-<tr><td>unseen 점수는 합성 음성 일반의 흔적을 배웠는지 보여준다</td><td>철회. 낮은 미탐지율이 다른 코퍼스의 진짜를 가짜로 부른 결과일 수 있다. 오경보와 함께 봐야 한다</td></tr>
-<tr><td>대조군이 50% 이므로 제작 과정의 단서가 없다</td><td>생성기마다 다르다. MMS-TTS 는 단순 통계만으로 단독 EER 16% 까지 갈리며 그대로 보고한다</td></tr>
-</tbody></table></div>
-      <p>중간 제출의 Leaderboard (AASIST zero-shot: Vocos EER 9.41%, BigVGAN EER 50.11%) 는 가짜의 정의가 달라 이 페이지의 수치와 비교할 수 없습니다. 중간 코드와 평가셋은 저장소의 <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main">루트</a>에 그대로 있습니다.</p>
     </section>
 
     <section id="task">
@@ -313,7 +290,7 @@ qwen3_tts__c0__104_003_1370,0.42</code></pre>
 <tr><td>실험 기록</td><td><a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/v2/docs/LOG.md">docs/LOG.md</a>, <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/v2/docs/PRIOR_WORK.md">docs/PRIOR_WORK.md</a></td></tr>
 </tbody></table></div>
       <ol class="refs">
-        <li>M. Todisco et al., &quot;ASVspoof 2019: Future Horizons in Spoofed and Fake Audio Detection,&quot; arXiv:1904.05441.</li><li>X. Liu et al., &quot;ASVspoof 2021: Towards Spoofed and Deepfake Speech Detection in the Wild,&quot; IEEE/ACM TASLP 2023, arXiv:2210.02437.</li><li>X. Wang et al., &quot;ASVspoof 5: Crowdsourced Speech Data, Deepfakes, and Adversarial Attacks at Scale,&quot; 2024, arXiv:2408.08739.</li><li>N. Müller et al., &quot;Does Audio Deepfake Detection Generalize?&quot; Interspeech 2022, arXiv:2203.16263.</li><li>N. Müller et al., &quot;Speech is Silver, Silence is Golden: What do ASVspoof-trained Models Really Learn?&quot; ASVspoof 2021 Workshop, arXiv:2106.12914.</li><li>H. Tak et al., &quot;Automatic speaker verification spoofing and deepfake detection using wav2vec 2.0 and data augmentation,&quot; arXiv:2202.12233.</li><li>H. Wu et al., &quot;CodecFake: Enhancing Anti-Spoofing Models Against Deepfake Audios from Codec-Based Speech Synthesis Systems,&quot; Interspeech 2024, arXiv:2406.07237.</li><li>X. Wang and J. Yamagishi, &quot;Spoofed training data for speech spoofing countermeasure can be efficiently created using neural vocoders,&quot; ICASSP 2023, arXiv:2210.10570.</li><li>J. Frank and L. Schönherr, &quot;WaveFake: A Data Set to Facilitate Audio Deepfake Detection,&quot; NeurIPS 2021 Datasets and Benchmarks, arXiv:2111.02813.</li><li>N. Müller et al., &quot;MLAAD: The Multi-Language Audio Anti-Spoofing Dataset,&quot; IJCNN 2024, arXiv:2401.09512.</li><li>C. Kwok et al., &quot;Bona fide Cross Testing Reveals Weak Spot in Audio Deepfake Detection Systems,&quot; Interspeech 2025, arXiv:2509.09204.</li><li>K. Trapeznikov et al., &quot;Synthetic Audio Forensics Evaluation (SAFE) Challenge,&quot; IH&amp;MMSec 2025, arXiv:2510.03387.</li><li>A. Babu et al., &quot;XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale,&quot; arXiv:2111.09296.</li><li>M. Baas et al., &quot;Voice Conversion With Just Nearest Neighbors,&quot; Interspeech 2023, arXiv:2305.18975.</li><li>Z. Qin et al., &quot;OpenVoice: Versatile Instant Voice Cloning,&quot; arXiv:2312.01479.</li><li>E. Casanova et al., &quot;XTTS: a Massively Multilingual Zero-Shot Text-to-Speech Model,&quot; Interspeech 2024, arXiv:2406.04904.</li><li>V. Pratap et al., &quot;Scaling Speech Technology to 1,000+ Languages,&quot; arXiv:2305.13516.</li><li>Qwen Team, &quot;Qwen3-TTS Technical Report,&quot; 2026, arXiv:2601.15621.</li><li>Zeroth-Korean, openslr.org/40, CC BY 4.0. A. Conneau et al., &quot;FLEURS,&quot; arXiv:2205.12446, CC BY 4.0.</li>
+        <li>M. Todisco et al., &quot;ASVspoof 2019: Future Horizons in Spoofed and Fake Audio Detection,&quot; arXiv:1904.05441.</li><li>X. Liu et al., &quot;ASVspoof 2021: Towards Spoofed and Deepfake Speech Detection in the Wild,&quot; IEEE/ACM TASLP 2023, arXiv:2210.02437.</li><li>X. Wang et al., &quot;ASVspoof 5: Crowdsourced Speech Data, Deepfakes, and Adversarial Attacks at Scale,&quot; 2024, arXiv:2408.08739.</li><li>N. Müller et al., &quot;Does Audio Deepfake Detection Generalize?&quot; Interspeech 2022, arXiv:2203.16263.</li><li>N. Müller et al., &quot;Speech is Silver, Silence is Golden: What do ASVspoof-trained Models Really Learn?&quot; ASVspoof 2021 Workshop, arXiv:2106.12914.</li><li>H. Tak et al., &quot;Automatic speaker verification spoofing and deepfake detection using wav2vec 2.0 and data augmentation,&quot; arXiv:2202.12233.</li><li>H. Wu et al., &quot;CodecFake: Enhancing Anti-Spoofing Models Against Deepfake Audios from Codec-Based Speech Synthesis Systems,&quot; Interspeech 2024, arXiv:2406.07237.</li><li>X. Wang and J. Yamagishi, &quot;Spoofed training data for speech spoofing countermeasure can be efficiently created using neural vocoders,&quot; ICASSP 2023, arXiv:2210.10570.</li><li>J. Frank and L. Schönherr, &quot;WaveFake: A Data Set to Facilitate Audio Deepfake Detection,&quot; NeurIPS 2021 Datasets and Benchmarks, arXiv:2111.02813.</li><li>N. Müller et al., &quot;MLAAD: The Multi-Language Audio Anti-Spoofing Dataset,&quot; IJCNN 2024, arXiv:2401.09512.</li><li>C. Kwok et al., &quot;Bona fide Cross Testing Reveals Weak Spot in Audio Deepfake Detection Systems,&quot; Interspeech 2025, arXiv:2509.09204.</li><li>K. Trapeznikov et al., &quot;Synthetic Audio Forensics Evaluation (SAFE) Challenge,&quot; IH&amp;MMSec 2025, arXiv:2510.03387.</li><li>Pascu et al., &quot;Towards generalisable and calibrated audio deepfake detection with self-supervised representations,&quot; Interspeech 2024.</li><li>N. Müller et al., &quot;Harder or Different? Understanding Generalization of Audio Deepfake Detection,&quot; Interspeech 2024, arXiv:2406.03512.</li><li>Xie et al., &quot;Does Current Deepfake Audio Detection Model Effectively Detect ALM-based Deepfake Audio?&quot; ISCSLP 2024, arXiv:2408.10853.</li><li>Huang et al., &quot;SpeechFake: A Large-Scale Multilingual Speech Deepfake Dataset,&quot; ACL 2025, arXiv:2507.21463.</li><li>Borodin et al., &quot;When Spoof Detectors Travel: Evaluation Across 66 Languages in the Low-Resource Language Spoofing Corpus,&quot; Interspeech 2026, arXiv:2603.02364.</li><li>Chen et al., &quot;CodecFake+: Codec-Based Resynthesized Data as a Proxy for Detecting CodecFake Speech,&quot; IEEE/ACM TASLP 2026, arXiv:2501.08238.</li><li>A. Babu et al., &quot;XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale,&quot; arXiv:2111.09296.</li><li>M. Baas et al., &quot;Voice Conversion With Just Nearest Neighbors,&quot; Interspeech 2023, arXiv:2305.18975.</li><li>Z. Qin et al., &quot;OpenVoice: Versatile Instant Voice Cloning,&quot; arXiv:2312.01479.</li><li>E. Casanova et al., &quot;XTTS: a Massively Multilingual Zero-Shot Text-to-Speech Model,&quot; Interspeech 2024, arXiv:2406.04904.</li><li>V. Pratap et al., &quot;Scaling Speech Technology to 1,000+ Languages,&quot; arXiv:2305.13516.</li><li>Qwen Team, &quot;Qwen3-TTS Technical Report,&quot; 2026, arXiv:2601.15621.</li><li>Zeroth-Korean, openslr.org/40, CC BY 4.0. A. Conneau et al., &quot;FLEURS,&quot; arXiv:2205.12446, CC BY 4.0.</li>
       </ol>
     </section>
   </main>
