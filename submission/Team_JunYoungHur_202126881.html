@@ -136,7 +136,7 @@
       <div><dt>Name</dt><dd>허준영 (202126881)</dd></div>
       <div><dt>Primary metric</dt><dd>조건 안 균형 오류율 (50 = 무작위 수준)</dd></div>
       <div><dt>Eval set</dt><dd>4,326개 (생성기 5종, 코퍼스 2개)</dd></div>
-      <div><dt>Systems</dt><dd>순위 5개, 참고 9개</dd></div>
+      <div><dt>Systems</dt><dd>순위 5개, 순위 밖 5개</dd></div>
       <div><dt>Repository</dt><dd><a href="https://github.com/JunYoungHur/kdf-challenge">github.com/JunYoungHur/kdf-challenge</a></dd></div>
     </dl>
   </div>
@@ -181,8 +181,8 @@
 
     <section id="overview">
       <h2>Challenge 개요</h2>
-      <p>몇 초의 녹음으로 목소리를 흉내 내는 생성 시스템이 공개되어 있고, 이를 악용한 사기가 보고되고 있다. 이것이 이 주제의 동기이다. 다만 이 Challenge 는 보이스피싱을 잡는 시스템을 평가하지 않는다. 재는 것은 그보다 좁고 구체적이다.</p>
-      <p>생성 음성 탐지 대회들이 영어에서 반복해서 보고한 실패가 둘 있다. 학습에 없던 생성기의 음성을 놓치는 것 (ASVspoof 2019, ASVspoof 5, CodecFake), 그리고 진짜 음성의 출처가 바뀌면 진짜를 가짜로 부르는 것 (ASVspoof 2021 DF, In-the-Wild) 이다. 이 Challenge 는 두 실패를 한국어 공개 자료 위에서 <strong>한 격자 안에 분리해</strong> 잰다.</p>
+      <p>몇 초의 녹음으로 목소리를 흉내 내는 생성 시스템이 공개되어 있고, 이를 악용한 사기가 보고되고 있다.</p>
+      <p>생성 음성 탐지에서 반복해 보고된 실패는 둘이다. 학습에 없던 생성기의 음성을 놓치는 것 (ASVspoof 2019, ASVspoof 5, CodecFake), 진짜 음성의 출처가 바뀌면 진짜를 가짜로 부르는 것 (ASVspoof 2021 DF, In-the-Wild). 이 Challenge 는 두 실패를 한국어 공개 자료에서 분리해 측정한다.</p>
       <ul class="plain">
         <li>생성기 5종을 하나씩 빼고 학습해, 뺀 생성기의 미탐지율을 평균과 최악으로 본다.</li>
         <li>두 번째 코퍼스에 진짜와 가짜를 모두 만들어, 오경보와 미탐지를 같은 코퍼스 안에서 본다.</li>
@@ -190,14 +190,14 @@
         <li>진짜 음성 코퍼스 두 곳을 더 가져와 오경보를 재고, 같은 녹음에 울림과 잡음을 입혀 탐지기가 무엇에 반응하는지 본다.</li>
         <li>거부 점수가 처음 보는 가짜와 처음 보는 조건의 진짜를 구분하는지 잰다.</li>
       </ul>
-      <p>최근 채택된 연구들도 같은 방향을 가리킨다. 고정 SSL 특징과 로지스틱 회귀만으로 데이터셋 사이 일반화가 좋아진다는 보고 (Pascu et al., Interspeech 2024), 일반화 격차는 새 자료가 &quot;어려워서&quot; 가 아니라 &quot;달라서&quot; 생긴다는 분석 (Müller et al., Interspeech 2024), 코덱 자료로 학습해야 음성 언어모델의 합성을 잡는다는 보고 (Xie et al., ISCSLP 2024), 공개 탐지기가 한국어 TTS 를 고정 임계값에서 거의 걸러내지 못한다는 보고 (Borodin et al., Interspeech 2026) 가 있다. 한국어는 다국어 데이터셋 (MLAAD, SpeechFake, LRLspoof) 의 일부로 들어 있다. 국내에서는 딥보이스 범죄 대응을 위한 AI 탐지 모델 경진대회 (2026, 행정안전부·한국지능정보사회진흥원 주최, 국립과학수사연구원 주관) 가 학습 자료 없이 비공개 평가 자료 1,200개로 채점하는 방식으로 열렸다. 공개된 한국어 전용 평가셋은 확인한 범위에서 찾지 못했다.</p>
-      <p>이 Challenge 가 기존 평가에 더하는 것은 세 가지이다. 두 번째 코퍼스에도 진짜와 가짜를 함께 만들어 오경보와 미탐지를 같은 코퍼스 안에서 비교한 것, 같은 녹음에 울림만 입혀 탐지기가 무엇에 반응하는지 직접 바꿔 본 것, 실험마다 채점 전에 예측을 적고 맞은 것과 틀린 것을 함께 실은 것이다. 탐지 모델은 공개된 것을 그대로 썼다.</p>
+      
+      
     </section>
 
     <section id="task">
       <h2>Task 정의</h2>
-      <p>입력은 16 kHz 한국어 음성 4초이다. 시스템은 파일마다 <strong>생성 음성일수록 높은</strong> 실수 점수 하나를 낸다.</p>
-      <p>정답은 음성의 <strong>출처</strong>이다. <span class="k-real">사람</span>이 말했는가, <span class="k-fake">생성 시스템</span> (TTS, 음성 변환) 이 만들었는가. 전화 코덱이나 보코더를 통과시키는 것은 출처를 바꾸지 않는다. 사람 음성을 압축했다 풀어도 사람 음성이고, 생성 음성을 압축했다 풀어도 생성 음성이다. 이런 처리는 진짜와 가짜 양쪽에 같은 함수로 적용해, 탐지기가 처리 흔적에 반응하는지 따로 본다.</p>
+      <p>입력: 16 kHz 한국어 음성 4초. 출력: 파일마다 실수 점수 하나 (높을수록 생성 음성).</p>
+      <p>정답: 음성의 출처 (사람 / TTS·음성 변환). 코덱이나 보코더를 통과시켜도 출처는 바뀌지 않는다.</p>
     </section>
 
     <section id="dataset">
@@ -206,12 +206,12 @@
       <div class="tbl"><table><thead><tr><th>코퍼스</th><th class=num>역할</th><th class=num>train</th><th class=num>dev</th><th class=num>eval</th></tr></thead><tbody>
 <tr><td>Zeroth-Korean (CC BY 4.0)</td><td class=num>주 코퍼스. 화자가 겹치지 않게 분할</td><td class=num>1,346발화, 54명</td><td class=num>174발화, 20명</td><td class=num>344발화, 40명</td></tr>
 <tr><td>FLEURS ko_kr (CC BY 4.0)</td><td class=num>두 번째 코퍼스. 다른 녹음 조건의 진짜</td><td class=num>없음</td><td class=num>224발화</td><td class=num>382발화</td></tr>
-<tr><td>X1 Deeply 낭독 음성 공개 표본 (OpenSLR 97, CC BY-NC-ND 4.0)</td><td class=num>오경보만 측정. 같은 화자 그룹이 원룸, 무향실, 무용실에서 녹음</td><td class=num>없음</td><td class=num>없음</td><td class=num>1,274발화</td></tr>
+<tr><td>X1 Deeply 낭독 음성 공개 표본 (OpenSLR 97, CC BY-NC-ND 4.0)</td><td class=num>오경보 측정, 가짜 생성 실험. 원룸, 무향실, 무용실 녹음</td><td class=num>없음</td><td class=num>없음</td><td class=num>1,274발화</td></tr>
 <tr><td>X2 MInDS-14 ko-KR (CC BY 4.0)</td><td class=num>오경보만 측정. 은행 업무 자유 발화, 8 kHz 전화 음성</td><td class=num>없음</td><td class=num>없음</td><td class=num>351발화</td></tr>
 </tbody></table></div>
-      <p class="note">X1 과 X2 는 진짜 음성만 있고 가짜는 만들지 않았다. 무향실은 벽의 반사를 없애 울림이 거의 없게 만든 방이다. X1 은 라이선스가 재배포를 허용하지 않아 음성 파일은 싣지 않고 수치만 싣는다.</p>
+      <p class="note">X1 은 라이선스상 재배포 불가. 음성은 비공개, 수치만 공개.</p>
       <h3>생성기 5종</h3>
-      <p>모두 공개된 시스템이다. 음성 변환은 진짜 발화를 다른 화자의 목소리로 바꾸고, TTS 는 같은 문장을 글자에서 새로 만든다. 그래서 진짜와 가짜는 문장이 같다.</p>
+      <p>모두 공개 시스템. 진짜와 가짜는 문장이 같다.</p>
       <div class="tbl"><table><thead><tr><th>생성기</th><th>종류</th><th>라이선스</th><th class=num>eval (Zeroth)</th><th class=num>eval (FLEURS)</th><th class=num>글자 오류율 % (Zeroth / FLEURS)</th><th class=num>지름길 최저 단독 EER % (Zeroth / FLEURS)</th></tr></thead><tbody>
 <tr><td>kNN-VC</td><td>음성 변환</td><td>MIT</td><td class=num>344</td><td class=num>379</td><td class=num>해당 없음 / 22.1</td><td class=num>40.7 / 25.9</td></tr>
 <tr><td>OpenVoice v2</td><td>음성 변환</td><td>MIT</td><td class=num>344</td><td class=num>378</td><td class=num>해당 없음 / 9.5</td><td class=num>29.8 / 28.3</td></tr>
@@ -219,7 +219,7 @@
 <tr><td>MMS-TTS</td><td>TTS (단일 화자)</td><td>CC BY-NC 4.0</td><td class=num>344</td><td class=num>370</td><td class=num>10.3 / 11.8</td><td class=num>15.7 / 16.0</td></tr>
 <tr><td>Qwen3-TTS</td><td>TTS (코덱 언어모델, 음성 복제)</td><td>Apache 2.0</td><td class=num>344</td><td class=num>372</td><td class=num>6.0 / 2.9</td><td class=num>42.4 / 37.9</td></tr>
 </tbody></table></div>
-      <p class="note">글자 오류율은 Whisper large-v3-turbo 로 받아쓴 결과를 원문과 비교한 값이다. 같은 방식으로 잰 사람 음성은 Zeroth 4.1%, FLEURS 4.7% 이다. 음성 변환은 Zeroth 조건에서 내용이 원 발화와 같아 재지 않았다. 지름길 열은 무음 길이, 피크, 고주파 비율 등 통계 8개를 하나씩만 써서 진짜와 가짜를 가를 때의 EER 중 가장 낮은 값이며, 50% 면 단서가 없다는 뜻이다.</p>
+      <p class="note">글자 오류율: Whisper large-v3-turbo 로 받아쓴 결과와 원문 비교. 사람 음성은 Zeroth 4.1%, FLEURS 4.7% 이다. 음성 변환의 Zeroth 조건은 내용이 원 발화와 같아 측정 제외. 지름길 열: 파일 통계 8개 중 하나만으로 진짜와 가짜를 가를 때의 최저 EER (50% 면 단서 없음).</p>
       <h3>격자와 처리</h3>
       <ul class="plain">
         <li>격자: 출처 (사람, 생성기 5종) × 처리 (원본, μ-law, Vocos, BigVGAN 등). 전체 39,042개 파일.</li>
@@ -229,7 +229,7 @@
       </ul>
       
       <h3>울림과 잡음을 입힌 사본</h3>
-      <p>탐지기가 녹음 조건의 무엇에 반응하는지 보려고, 평가셋의 같은 파일에 울림과 잡음을 계산으로 입힌 사본을 만들었다. 진짜와 가짜에 같은 함수를 적용한다. 실제 방에서 다시 녹음한 것은 아니다.</p>
+      <p>평가셋 파일에 울림과 잡음을 계산으로 입힌 사본. 진짜와 가짜에 같은 함수를 적용한다.</p>
       <div class="tbl"><table><thead><tr><th>이름</th><th>내용</th></tr></thead><tbody>
 <tr><td>약한 울림, 강한 울림</td><td>점점 줄어드는 잡음으로 만든 인공 울림. 울림이 60 dB 줄어드는 데 걸리는 시간 0.3초, 0.8초</td></tr>
 <tr><td>잡음 30 dB, 잡음 20 dB</td><td>낮은 음이 더 센 배경 잡음 (핑크 잡음). 말소리 대 잡음의 비 30 dB, 20 dB</td></tr>
@@ -248,15 +248,15 @@
         <li><strong>seed 3개.</strong> 학습 화자의 80% 를 seed 마다 다시 뽑고 평균을 보고한다.</li>
       </ol>
       <h3>지표</h3>
-      <div class="tbl"><table><thead><tr><th>지표</th><th>계산</th><th>용도</th></tr></thead><tbody>
-<tr><td>조건 안 균형 오류율 (순위 값)</td><td>한 코퍼스 안에서 (뺀 생성기의 미탐지율 + 진짜 오경보율) / 2. Zeroth 안과 FLEURS 안의 값을 평균하고, 뺀 생성기 5개에 대해 다시 평균</td><td>순위</td></tr>
-<tr><td>최악 미탐지율, 평균 미탐지율</td><td>뺀 생성기의 가짜 중 임계값 아래로 떨어진 비율. 5개 생성기 중 가장 나쁜 값과 평균</td><td>함께 보고</td></tr>
-<tr><td>진짜 오경보율</td><td>Zeroth eval, FLEURS eval 의 진짜 중 임계값 이상인 비율</td><td>함께 보고. 미탐지율만 낮추는 것을 막음</td></tr>
-<tr><td>EER</td><td>임계값 없이 진짜와 가짜를 가르는 지점의 오류율</td><td>보조</td></tr>
+      <div class="tbl"><table><thead><tr><th>지표</th><th>계산</th></tr></thead><tbody>
+<tr><td>조건 안 균형 오류율 (순위 값)</td><td>한 코퍼스 안에서 (뺀 생성기의 미탐지율 + 진짜 오경보율) / 2. Zeroth 안과 FLEURS 안의 값을 평균하고, 뺀 생성기 5개에 대해 다시 평균</td></tr>
+<tr><td>최악 미탐지율, 평균 미탐지율</td><td>뺀 생성기의 가짜 중 임계값 아래로 떨어진 비율. 5개 생성기 중 가장 나쁜 값과 평균</td></tr>
+<tr><td>진짜 오경보율</td><td>Zeroth eval, FLEURS eval 의 진짜 중 임계값 이상인 비율</td></tr>
+<tr><td>EER</td><td>임계값 없이 진짜와 가짜를 가르는 지점의 오류율</td></tr>
 </tbody></table></div>
-      <p>순위 값은 진짜와 가짜를 항상 <strong>같은 코퍼스 안에서</strong> 비교한다. 같은 답만 내는 시스템, 코퍼스만 구분하는 시스템, 무작위 점수가 모두 50.0% 가 되고, 미탐지만 낮추거나 오경보만 낮춰서는 값이 내려가지 않는다. 순위 값 차이에는 부트스트랩 2,000회의 95% 구간을 함께 낸다 (Zeroth 는 화자 단위, FLEURS 는 문장 단위로 다시 뽑음).</p>
-      <p>거부 점수는 탐지 점수와 별개로, 입력이 학습 자료와 얼마나 다른지를 재는 값이다. 거부 기준은 dev 의 아는 자료 중 5% 가 거부되는 지점으로 고정한다. 측정하는 것은 처음 보는 생성기의 가짜와 처음 보는 조건의 진짜가 각각 얼마나 거부되는가이다.</p>
-      <p>EER 을 주 지표로 두지 않는 이유는, 임계값을 평가 자료에 맞춰 다시 고른 값이기 때문이다. 실제로는 임계값을 미리 정해야 한다. 평균만 보지 않는 이유는, 생성기 하나에서 전부 놓쳐도 평균은 낮게 나올 수 있기 때문이다.</p>
+      <p>순위 값은 진짜와 가짜를 같은 코퍼스 안에서 비교한다. 같은 답만 내는 시스템, 코퍼스만 구분하는 시스템, 무작위 점수는 모두 50.0% 가 된다. 95% 구간은 부트스트랩 2,000회 (Zeroth 는 화자 단위, FLEURS 는 문장 단위).</p>
+      <p>거부 점수: 입력이 학습 자료와 얼마나 다른지를 재는 값. 거부 기준은 dev 의 아는 자료 중 5% 가 거부되는 지점.</p>
+      
       <pre><code>python scripts/run_logo.py --data_dir kdf_data --split eval                       # B1
 python scripts/run_logo.py --data_dir kdf_data --split eval --scores_dir results/ft --tag ft   # 점수 파일로 채점
 python scripts/run_board.py --data_dir kdf_data                                   # 순위표
@@ -267,14 +267,14 @@ python scripts/run_reject.py --data_dir kdf_data                                
     <section id="baseline">
       <h2>Baseline</h2>
       <div class="tbl"><table><thead><tr><th>시스템</th><th>내용</th></tr></thead><tbody>
-<tr><td>B1 XLS-R 고정 특징 + 로지스틱 회귀</td><td>다국어 음성 모델 XLS-R 300M 을 고정하고, 전 계층 평균 벡터 위에 로지스틱 회귀만 학습한다. 학습이 몇 초면 끝나 조건을 많이 바꿔 볼 수 있다.</td></tr>
-<tr><td>B2 XLS-R 미세 조정</td><td>XLS-R 300M 전체를 Challenge 자료로 다시 학습한다. 선형층 하나, 3 epoch, 증강 없음. B1 의 결론이 약한 탐지기 탓인지 확인하는 용도이다.</td></tr>
-<tr><td>B0 파일 통계만</td><td>소리를 듣지 않고 무음 길이, 피크, 고주파 비율 같은 파일 통계 8개만 쓰는 로지스틱 회귀. 자료에 지름길이 있으면 이 행이 잘 나온다.</td></tr>
-<tr><td>Z1a, Z1b AASIST</td><td>영어 ASVspoof 2019 LA 로 학습된 공개 탐지기를 재학습 없이 적용한다. Z1a 는 모델의 판정 그대로, Z1b 는 임계값만 dev 에서 정한다.</td></tr>
-<tr><td>참고 · Z2a, Z2b NII AntiDeepfake</td><td>대규모 다국어 자료로 학습된 공개 탐지기 (MMS-300M) 를 재학습 없이 적용한다. 공식 추론 코드를 쓰지 못해 가중치를 같은 구조의 모델에 옮겨 실은 비공식 이식이다. 학습 자료에 FLEURS 진짜가 들어 있어 순위에서 뺀다.</td></tr>
-<tr><td>참고 · B3</td><td>위 공개 탐지기의 고정 특징 위에 B1 과 같은 로지스틱 회귀. 같은 이유로 순위에서 뺀다.</td></tr>
-<tr><td>참고 · B1-C, B2-C</td><td>FLEURS dev 의 절반을 학습에 넣은 두 코퍼스 학습. FLEURS 가 더는 처음 보는 코퍼스가 아니어서 순위에서 뺀다.</td></tr>
-<tr><td>참고 · B1+R, B1+N, B1+RN, B1-C+RN</td><td>학습 파일에 울림 (R), 잡음 (N), 둘 다 (RN) 를 입힌 복사본을 섞어 B1 을 다시 학습한다.</td></tr>
+<tr><td>B1 XLS-R 고정 특징 + 로지스틱 회귀</td><td>XLS-R 300M 고정, 전 계층 평균 벡터 + 로지스틱 회귀</td></tr>
+<tr><td>B2 XLS-R 미세 조정</td><td>XLS-R 300M 전체 미세 조정. 선형층 하나, 3 epoch, 증강 없음</td></tr>
+<tr><td>B0 파일 통계만</td><td>파일 통계 8개 (무음 길이, 피크, 고주파 비율 등) + 로지스틱 회귀. 지름길 점검용</td></tr>
+<tr><td>Z1a, Z1b AASIST</td><td>ASVspoof 2019 LA 로 학습된 공개 탐지기, 재학습 없음. Z1a 는 판정 그대로, Z1b 는 임계값만 dev</td></tr>
+<tr><td>참고 · Z2a, Z2b NII AntiDeepfake</td><td>대규모 다국어 자료로 학습된 공개 탐지기 (MMS-300M), 재학습 없음, 비공식 이식. 학습 자료에 FLEURS 진짜가 있어 순위 제외</td></tr>
+<tr><td>참고 · B3</td><td>Z2 의 고정 특징 + 로지스틱 회귀. 같은 이유로 순위 제외</td></tr>
+<tr><td>개선 · B1-C, B2-C</td><td>두 코퍼스 학습. FLEURS dev 의 절반을 학습에 추가. FLEURS 를 학습하므로 순위 제외</td></tr>
+<tr><td>개선 · B1+R, B1+N, B1+RN, B1-C+RN</td><td>학습 파일에 울림 (R), 잡음 (N), 둘 다 (RN) 복사본 추가</td></tr>
 </tbody></table></div>
       <p>Baseline 코드: <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/models/features.py">models/features.py</a>, <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/scripts/run_logo.py">scripts/run_logo.py</a>, <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/scripts/run_finetune.py">scripts/run_finetune.py</a>, <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/baseline">baseline/</a> (공개 탐지기), <a href="https://github.com/JunYoungHur/kdf-challenge/tree/main/scripts/run_aug.py">scripts/run_aug.py</a></p>
     </section>
@@ -290,15 +290,15 @@ python scripts/run_reject.py --data_dir kdf_data                                
 <tr><td>B0 파일 통계만 + 로지스틱 회귀</td><td class=num>49.9</td><td class=num>48.1~51.5</td><td class=num>51.9 (MMS-TTS)</td><td class=num>44.9</td><td class=num>54.9</td></tr>
 <tr><td>Z1a AASIST 공개 가중치, 판정 그대로</td><td class=num>50.2</td><td class=num>48.7~51.7</td><td class=num>54.6 (XTTS-v2)</td><td class=num>50.1</td><td class=num>50.3</td></tr>
 <tr class="ctrl"><td>같은 답만 내기, 코퍼스만 구분하기, 무작위 (정의상)</td><td class=num>50.0</td><td class=num></td><td class=num></td><td class=num>50.0</td><td class=num>50.0</td></tr>
-<tr class="ctrl"><td>참고 · B2-C 두 코퍼스 학습</td><td class=num>11.3</td><td class=num>10.8~11.7</td><td class=num>43.3 (Qwen3-TTS)</td><td class=num>10.7</td><td class=num>11.8</td></tr>
-<tr class="ctrl"><td>참고 · B1-C 두 코퍼스 학습</td><td class=num>12.4</td><td class=num>12.1~12.6</td><td class=num>49.9 (Qwen3-TTS)</td><td class=num>10.3</td><td class=num>14.5</td></tr>
+<tr class="ctrl"><td>개선 · B2-C 두 코퍼스 학습</td><td class=num>11.3</td><td class=num>10.8~11.7</td><td class=num>43.3 (Qwen3-TTS)</td><td class=num>10.7</td><td class=num>11.8</td></tr>
+<tr class="ctrl"><td>개선 · B1-C 두 코퍼스 학습</td><td class=num>12.4</td><td class=num>12.1~12.6</td><td class=num>49.9 (Qwen3-TTS)</td><td class=num>10.3</td><td class=num>14.5</td></tr>
 <tr class="ctrl"><td>참고 · Z2a NII AntiDeepfake, 판정 그대로</td><td class=num>15.5</td><td class=num>15.1~15.9</td><td class=num>49.1 (Qwen3-TTS)</td><td class=num>14.9</td><td class=num>16.1</td></tr>
 <tr class="ctrl"><td>참고 · Z2b NII AntiDeepfake, 임계값만 dev</td><td class=num>16.1</td><td class=num>14.7~17.4</td><td class=num>34.8 (Qwen3-TTS)</td><td class=num>8.2</td><td class=num>23.9</td></tr>
 <tr class="ctrl"><td>참고 · B3 NII 특징 + 로지스틱 회귀</td><td class=num>21.4</td><td class=num>20.5~22.5</td><td class=num>48.2 (Qwen3-TTS)</td><td class=num>9.9</td><td class=num>33.0</td></tr>
 </tbody></table></div>
-      <p class="note">&quot;Zeroth 안&quot; 은 학습한 코퍼스, &quot;FLEURS 안&quot; 은 처음 보는 코퍼스 안에서 (뺀 생성기 미탐지 + 진짜 오경보) / 2 를 평균한 값이다. B1 과 B2 의 순위 값 차이는 95% 구간이 −3.4~−1.9 로 0 을 포함하지 않지만, 순위 값의 정의를 첫 채점 결과를 본 뒤에 정했으므로 두 모델의 순서는 주장하지 않는다. 공개 탐지기 AASIST 두 행과 파일 통계만 쓰는 B0 는 구간이 50.0 을 포함해 무작위 수준과 구분되지 않는다. B0 가 무작위 수준이라는 것은 무음 길이, 피크 같은 파일 통계를 묶어 학습한 분류기로는 이 과제가 풀리지 않는다는 뜻이다 (학습한 생성기와 코퍼스 안에서도 균형 오류율 39.1%). 다만 생성기 하나만 놓고 통계 하나로 가르면 MMS-TTS 는 단독 EER 15.7% 까지 갈리므로, 지름길이 전혀 없다고는 말하지 않는다 (Dataset 표의 지름길 열). 참고 행 Z2a, Z2b, B3 는 비공식 이식이고 학습 자료에 FLEURS 진짜가 들어 있다.</p>
+      <p class="note">&quot;Zeroth 안&quot; 은 학습한 코퍼스, &quot;FLEURS 안&quot; 은 처음 보는 코퍼스 안의 값. AASIST 두 행과 B0 는 구간이 50.0 을 포함해 무작위 수준과 구분되지 않는다. B1 과 B2 의 순서는 주장하지 않는다. Z2a, Z2b, B3 는 비공식 이식이고 학습 자료에 FLEURS 진짜가 들어 있다.</p>
       <h3 id="improve">개선 방법 요약: 학습 자료만 바꿨을 때</h3>
-      <p>기준 모델 B1, B2 의 구조는 그대로 두고 학습 자료만 바꾼 결과를 한 표에 모았다. 값은 %, 낮을수록 좋다. 순위 값과 최악은 이 순위표의 값이고, 최악은 뺀 생성기 가운데 가장 나쁜 칸이다 (여섯 행 모두 Qwen3-TTS). 뒤의 세 열은 여섯 행 모두 학습에 쓰지 않은 세 번째 코퍼스 X1 에서 잰 값으로, 차례로 다섯 생성기 평균 균형 오류, 짝 진짜의 오경보, 가짜의 평균 미탐지이다 (<a href="#x1fake">X1 의 가짜</a>).</p>
+      <p>B1, B2 의 구조는 그대로 두고 학습 자료만 바꾼 결과 (%, 낮을수록 좋음). 최악은 뺀 생성기 중 가장 나쁜 칸 (여섯 행 모두 Qwen3-TTS). X1 열은 학습에 쓰지 않은 세 번째 코퍼스의 값 (<a href="#x1fake">X1 의 가짜</a>).</p>
       <div class="tbl"><table><thead><tr><th>System</th><th>바꾼 것</th><th class=num>순위 값</th><th class=num>최악</th><th class=num>X1 균형 오류</th><th class=num>X1 오경보</th><th class=num>X1 미탐지</th></tr></thead><tbody>
 <tr><td>B1</td><td>기준</td><td class=num>26.9</td><td class=num>49.5</td><td class=num>16.8</td><td class=num>26.5</td><td class=num>7.2</td></tr>
 <tr><td>B1-C</td><td>진짜와 가짜를 두 코퍼스로 학습</td><td class=num>12.4</td><td class=num>49.9</td><td class=num>2.6</td><td class=num>0.6</td><td class=num>4.6</td></tr>
@@ -312,7 +312,7 @@ python scripts/run_reject.py --data_dir kdf_data                                
 <li><strong>울림·잡음 복사본은 이득과 손해가 함께 나온다.</strong> B1 에 더하면 X1 의 평균 균형 오류가 내려가지만 (16.8 → 10.9%), 두 코퍼스 학습에 더하면 올라가고 (2.6 → 7.7%) 순위 값도 나빠진다 (12.4 → 15.7).</li>
 <li><strong>어느 행도 처음 보는 Qwen3-TTS 는 풀지 못한다.</strong> 최악 열은 여섯 행 모두 43.3~49.9 사이로, 무작위 수준 (50.0) 에 가깝게 남는다.</li>
       </ul>
-      <p class="note">B1-C, B2-C 의 순위 값에는 이 모델들이 학습한 FLEURS 가 들어 있어 순위 밖 참고 행으로 둔다. 학습에 넣지 않은 코퍼스에서의 근거는 X1 열이다. X1 은 화자 1명, 문장 40개로 만든 좁은 자료이다. B2, B2-C 의 X1 열은 5종 전부로 다시 학습한 모델의 값이다.</p>
+      <p class="note">B1-C, B2-C 의 순위 값에는 이 모델들이 학습한 FLEURS 가 들어 있어 순위 밖에 둔다. 학습에 넣지 않은 코퍼스에서의 근거는 X1 열이다. X1 은 화자 1명, 문장 40개. B2, B2-C 의 X1 열은 다시 학습한 모델의 값.</p>
       
       
       
@@ -344,12 +344,12 @@ python scripts/run_reject.py --data_dir kdf_data                                
 <tr><td>3개</td><td class=num>28.1</td><td class=num>99.7</td><td class=num>25.3</td><td class=num>3.3</td><td class=num>15.1</td></tr>
 <tr><td>4개</td><td class=num>20.3</td><td class=num>99.6</td><td class=num>20.3</td><td class=num>2.8</td><td class=num>13.1</td></tr>
 </tbody></table></div>
-      <p>Qwen3-TTS 를 빼면 B1 은 99.7%, B2 는 85.4% 를 놓친다. 나머지 네 생성기는 빼도 B1 0.0~1.9%, B2 0.0~0.8% 이다. Qwen3-TTS 는 음성을 코덱 토큰으로 만드는 최신 계열이고, 코덱 기반 합성을 기존 탐지기가 놓친다는 CodecFake 의 보고와 같은 방향이다. 다만 생성기가 5종뿐이라 &quot;최신 계열이라서&quot; 라고 단정하지 않는다.</p>
+      <p>Qwen3-TTS 를 빼면 B1 은 99.7%, B2 는 85.4% 를 놓친다. 나머지 네 생성기는 빼도 B1 0.0~1.9%, B2 0.0~0.8% 이다. Qwen3-TTS 는 음성을 코덱 토큰으로 만드는 계열이며, CodecFake 의 보고와 같은 방향이다.</p>
       <h3>2. 다른 코퍼스의 진짜를 가짜로 부른다: B1 은 Qwen3-TTS 를 학습했을 때만, B2 는 항상</h3>
-      <p>5종 전부로 학습한 모델은 Zeroth 진짜를 0.3% (B1), 0.0% (B2) 만 가짜로 부르지만, FLEURS 진짜는 78.8% (B1), 97.6% (B2) 를 가짜로 부른다. B1 에서 이 오경보는 Qwen3-TTS 를 학습에 넣었을 때만 생긴다. Qwen3-TTS 를 넣은 네 조건에서는 66.8~82.5% 이고, Qwen3-TTS 를 빼고 나머지 넷으로 학습하면 1.7% 로 내려간다. 그 대신 Qwen3-TTS 를 99.7% 놓친다. 가장 가르기 어려운 생성기를 가짜로 가르도록 학습하면 판정 경계가 학습한 진짜 (Zeroth) 에 바짝 붙고, 그 밖의 진짜 음성이 가짜 쪽으로 넘어가는 것으로 해석한다. 학습 조합 31개로 넓혀도 같다. Qwen3-TTS 를 넣은 16개 조합은 FLEURS 진짜의 59.9~86.8% 를 가짜로 부르고, 넣지 않은 15개 조합은 Qwen3-TTS 를 99.4~100.0% 놓친다. B1 에는 Qwen3-TTS 를 잡으면서 FLEURS 진짜를 통과시키는 조합이 없다. 미세 조정한 B2 는 Qwen3-TTS 를 빼고 학습해도 가짜로 부른다 (모든 조건에서 95.0~100.0%). 학습에 한 번도 쓰지 않은 새 생성기 Chatterbox 도 Qwen3-TTS 를 넣은 조합에서만 잡혔다. Supertonic 3 은 Qwen3-TTS 없이도 일부 조합에서 잡혔다.</p>
+      <p>5종 전부로 학습한 모델은 Zeroth 진짜를 0.3% (B1), 0.0% (B2) 만 가짜로 부르지만, FLEURS 진짜는 78.8% (B1), 97.6% (B2) 를 가짜로 부른다. B1 에서 이 오경보는 Qwen3-TTS 를 학습에 넣었을 때만 생긴다. Qwen3-TTS 를 넣은 네 조건에서는 66.8~82.5% 이고, Qwen3-TTS 를 빼고 나머지 넷으로 학습하면 1.7% 로 내려간다. 그 대신 Qwen3-TTS 를 99.7% 놓친다. 가장 가르기 어려운 생성기를 가짜로 가르도록 학습하면 판정 경계가 학습한 진짜 (Zeroth) 에 바짝 붙고, 그 밖의 진짜 음성이 가짜 쪽으로 넘어가는 것으로 해석한다. 학습 조합 31개로 넓혀도 같다. Qwen3-TTS 를 넣은 16개 조합은 FLEURS 진짜의 59.9~86.8% 를 가짜로 부르고, 넣지 않은 15개 조합은 Qwen3-TTS 를 99.4~100.0% 놓친다. B1 에는 Qwen3-TTS 를 잡으면서 FLEURS 진짜를 통과시키는 조합이 없다. 미세 조정한 B2 는 Qwen3-TTS 를 빼고 학습해도 가짜로 부른다 (모든 조건에서 95.0~100.0%).</p>
       
       <h3>3. 두 코퍼스로 학습하면 넣은 코퍼스의 오경보는 사라지지만 생성기 문제는 남는다</h3>
-      <p>FLEURS 진짜만 학습에 더하면 (조건 B) 오경보는 사라지지만 FLEURS 조건의 가짜를 놓친다 (B1 평균 16.5%). 진짜와 가짜를 모두 더하면 (조건 C) 오경보 0.3%, 평균 미탐지 0.6% 로 둘 다 내려간다. 그러나 조건 C 에서도 Qwen3-TTS 를 빼면 FLEURS 안에서 EER 이 36.7% (B1), 34.0% (B2) 이고, OpenVoice v2 를 빼면 36.9% (B1), 27.7% (B2) 를 놓친다. 그리고 사라지는 것은 학습에 넣은 코퍼스의 오경보이다. 학습에 넣지 않은 코퍼스에서는 B1-C 의 오경보가 X1 0.5%, 전화 음성 X2 17.4% 이다 (5번).</p>
+      <p>FLEURS 진짜만 학습에 더하면 (조건 B) 오경보는 사라지지만 FLEURS 조건의 가짜를 놓친다 (B1 평균 16.5%). 진짜와 가짜를 모두 더하면 (조건 C) 오경보 0.3%, 평균 미탐지 0.6% 로 둘 다 내려간다. 그러나 조건 C 에서도 Qwen3-TTS 를 빼면 FLEURS 안에서 EER 이 36.7% (B1), 34.0% (B2) 이고, OpenVoice v2 를 빼면 36.9% (B1), 27.7% (B2) 를 놓친다. 그리고 사라지는 것은 학습에 넣은 코퍼스의 오경보이다. 학습에 넣지 않은 코퍼스에서는 B1-C 의 오경보가 X1 0.5%, 전화 음성 X2 17.4% 이다.</p>
       
       
       
@@ -522,12 +522,12 @@ without_qwen3_tts,2026,5.334595</code></pre>
       <h2>한계</h2>
       <ul class="plain">
         <li>eval 을 여러 번 봄. 사전 가설 H1~H5 외의 실험은 탐색적이며 다중 비교 보정 없음</li>
-        <li>생성기 7종 (학습 5, 평가 전용 2). 학습 5종 중 4종은 HiFi-GAN 계열</li>
+        <li>생성기 5종. 그중 4종은 HiFi-GAN 계열</li>
         <li>손실 압축 (MP3, Opus, AAC) 미실행</li>
         <li>추가 코퍼스의 가짜는 X1 (화자 1명, 문장 40개) 에만 있음. X2 는 진짜만</li>
         <li>울림과 잡음은 계산으로 생성. 실제 방에서의 재녹음 없음</li>
         <li>공개 탐지기 Z2 는 비공식 이식</li>
-        <li>거부 점수와 증강 실험은 B1 기준. B2 의 생성기를 하나씩 뺀 조건은 미실행</li>
+        <li>거부 점수와 증강 실험은 B1 기준. X1 가짜 실험에서 B2 의 하나씩 뺀 조건은 미실행</li>
         <li>kNN-VC (FLEURS 조건) 와 MMS-TTS 의 수치는 근거로 약함</li>
         <li>낭독 음성 위주. 실제 범죄 음성 없음</li>
         <li>생성 음성은 표본만 청취 확인</li>
