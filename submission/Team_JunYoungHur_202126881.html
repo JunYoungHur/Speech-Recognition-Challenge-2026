@@ -121,6 +121,12 @@
   nav li:not(.grp) a { padding-left: 26px; font-size: 0.88rem; }
   nav li a.on { box-shadow: none; margin-left: 0; padding-left: 26px; }
   @media (max-width: 760px) { nav li.grp { display: block; } nav li:not(.grp) { display: none; } nav li.grp a, nav li.grp.on a { padding: 2px 0; margin: 0; box-shadow: none; } }
+  /* 2026-12-13: listening examples, procedure figure */
+  td audio { display: block; width: 260px; height: 36px; }
+  .box-held { fill: none; stroke: var(--link); stroke-width: 1.5; }
+  .svg-held { fill: var(--link); font-size: 13px; font-weight: 700; font-family: inherit; }
+  .svg-b { font-weight: 600; }
+  .nw { white-space: nowrap; }
 
 </style>
 </head>
@@ -130,7 +136,7 @@
   <div class="wrap">
     <p class="host">아주대학교 음성인식 Speech Recognition Challenge 2026</p>
     <h1>KDF: Korean Deepfake-voice Detection Challenge</h1>
-    <p class="lede">한국어 음성이 사람의 것인지 생성 시스템이 만든 것인지 가려내는 Challenge. 학습 때 본 생성기는 대체로 잘 잡히므로, 처음 보는 상황 두 가지를 따로 측정한다. 첫째, <strong>처음 보는 생성기</strong>의 가짜를 얼마나 놓치는가. 둘째, <strong>처음 보는 녹음 조건의 진짜 음성</strong>을 얼마나 가짜로 판정하는가. 추가로, 탐지기가 &quot;이 입력은 모르겠다&quot; 고 알려 주는 거부 점수가 이 둘을 구분하는지 확인한다.</p>
+    <p class="lede">한국어 음성이 사람의 것인지 생성 시스템이 만든 것인지 가려내는 Challenge. 탐지기가 틀리는 곳은 주로 처음 보는 상황이다. 이 Challenge 는 그 두 가지를 측정한다. 첫째, <strong>처음 보는 생성기</strong>의 가짜를 얼마나 놓치는가. 둘째, <strong>처음 보는 녹음 조건의 진짜 음성</strong>을 얼마나 가짜로 판정하는가. 추가로, 탐지기가 &quot;이 입력은 모르겠다&quot; 고 알려 주는 거부 점수가 이 둘을 구분하는지 확인한다.</p>
     <dl class="facts">
       <div><dt>Team</dt><dd>17</dd></div>
       <div><dt>Name</dt><dd>허준영 (202126881)</dd></div>
@@ -203,11 +209,11 @@
     <section id="dataset">
       <h2>Dataset</h2>
       <h3>진짜 음성</h3>
-      <div class="tbl"><table><thead><tr><th>코퍼스</th><th class=num>역할</th><th class=num>train</th><th class=num>dev</th><th class=num>eval</th></tr></thead><tbody>
-<tr><td>Zeroth-Korean (CC BY 4.0)</td><td class=num>주 코퍼스. 화자가 겹치지 않게 분할</td><td class=num>1,346발화, 54명</td><td class=num>174발화, 20명</td><td class=num>344발화, 40명</td></tr>
-<tr><td>FLEURS ko_kr (CC BY 4.0)</td><td class=num>두 번째 코퍼스. 다른 녹음 조건의 진짜</td><td class=num>없음</td><td class=num>224발화</td><td class=num>382발화</td></tr>
-<tr><td>X1 Deeply 낭독 음성 공개 표본 (OpenSLR 97, CC BY-NC-ND 4.0)</td><td class=num>오경보 측정, 가짜 생성 실험. 원룸, 무향실, 무용실 녹음</td><td class=num>없음</td><td class=num>없음</td><td class=num>1,274발화</td></tr>
-<tr><td>X2 MInDS-14 ko-KR (CC BY 4.0)</td><td class=num>오경보만 측정. 은행 업무 자유 발화, 8 kHz 전화 음성</td><td class=num>없음</td><td class=num>없음</td><td class=num>351발화</td></tr>
+      <div class="tbl"><table><thead><tr><th>코퍼스</th><th class=num>train</th><th class=num>dev</th><th class=num>eval</th></tr></thead><tbody>
+<tr><td>Zeroth-Korean (CC BY 4.0)</td><td class=num>1,346발화, 54명</td><td class=num>174발화, 20명</td><td class=num>344발화, 40명</td></tr>
+<tr><td>FLEURS ko_kr (CC BY 4.0)</td><td class=num>없음</td><td class=num>224발화</td><td class=num>382발화</td></tr>
+<tr><td>X1 Deeply 낭독 음성 공개 표본 (OpenSLR 97, CC BY-NC-ND 4.0)</td><td class=num>없음</td><td class=num>없음</td><td class=num>1,274발화</td></tr>
+<tr><td>X2 MInDS-14 ko-KR (CC BY 4.0)</td><td class=num>없음</td><td class=num>없음</td><td class=num>351발화</td></tr>
 </tbody></table></div>
       <p class="note">X1 은 라이선스상 재배포 불가. 음성은 비공개, 수치만 공개.</p>
       <h3>생성기 5종</h3>
@@ -220,6 +226,15 @@
 <tr><td>Qwen3-TTS</td><td>TTS (코덱 언어모델, 음성 복제)</td><td>Apache 2.0</td><td class=num>344</td><td class=num>372</td><td class=num>6.0 / 2.9</td><td class=num>42.4 / 37.9</td></tr>
 </tbody></table></div>
       <p class="note">글자 오류율: Whisper large-v3-turbo 로 받아쓴 결과와 원문 비교. 사람 음성은 Zeroth 4.1%, FLEURS 4.7% 이다. 음성 변환의 Zeroth 조건은 내용이 원 발화와 같아 측정 제외. 지름길 열: 파일 통계 8개 중 하나만으로 진짜와 가짜를 가를 때의 최저 EER (50% 면 단서 없음).</p>
+      <h3 id="listen">들어 보기</h3>
+      <p>Zeroth eval 화자 한 명의 진짜 음성과, 그 목소리로 만든 가짜 2개 (각 4초).</p>
+      <div class="tbl"><table><thead><tr><th>음성</th><th>만든 방법</th><th>B1 판정</th><th>재생</th></tr></thead><tbody>
+<tr><td><span class="k-real">진짜</span></td><td>사람의 녹음</td><td><span class="nw">진짜</span></td><td><audio controls preload="metadata" src="../resource/Team_17/human__c0__191_003_0203.wav" aria-label="진짜 음성"></audio></td></tr>
+<tr><td><span class="k-fake">가짜</span></td><td>OpenVoice v2. 다른 화자의 발화를 이 화자의 목소리로 변환</td><td><span class="nw">가짜</span></td><td><audio controls preload="metadata" src="../resource/Team_17/openvoice_v2__c0__191_003_0203.wav" aria-label="OpenVoice v2 가짜 음성"></audio></td></tr>
+<tr><td><span class="k-fake">가짜</span></td><td>Qwen3-TTS. 위 진짜와 같은 문장을 이 화자의 목소리로 합성</td><td><span class="nw">진짜 (미탐지)</span></td><td><audio controls preload="metadata" src="../resource/Team_17/qwen3_tts__c0__191_003_0203.wav" aria-label="Qwen3-TTS 가짜 음성"></audio></td></tr>
+</tbody></table></div>
+      <p class="note">B1 판정: 가짜 행은 그 생성기를 학습에서 뺀 모델, 진짜 행은 학습 조합 6개 전부 (seed 3개 모두 동일). Qwen3-TTS 를 학습에 넣으면 셋째 파일도 가짜로 판정한다. 파일은 평가셋 kdf_eval_v2 의 것 (WAV 로 변환).</p>
+      
       <h3>격자와 처리</h3>
       <ul class="plain">
         <li>격자: 출처 (사람, 생성기 5종) × 처리 (원본, μ-law, Vocos, BigVGAN 등). 전체 39,042개 파일.</li>
@@ -242,6 +257,7 @@
     <section id="evaluation">
       <h2>Evaluation</h2>
       <h3>절차</h3>
+      <figure><svg viewBox="0 0 720 264" role="img" aria-label="생성기 하나씩 빼기: 회마다 학습에 쓰는 생성기 4종과 뺀 생성기 1종, 그리고 한 회의 진행"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><text x="119" y="18" text-anchor="middle" class="svg-text">kNN-VC</text><text x="251" y="18" text-anchor="middle" class="svg-text">OpenVoice v2</text><text x="383" y="18" text-anchor="middle" class="svg-text">XTTS-v2</text><text x="515" y="18" text-anchor="middle" class="svg-text">MMS-TTS</text><text x="647" y="18" text-anchor="middle" class="svg-text">Qwen3-TTS</text><text x="4" y="48" class="svg-text">1회</text><rect x="58" y="30" width="122" height="26" rx="3" class="box-held"/><text x="119" y="48" text-anchor="middle" class="svg-held">뺌 (평가)</text><rect x="190" y="30" width="122" height="26" rx="3" class="box-proc"/><text x="251" y="48" text-anchor="middle" class="svg-small">학습</text><rect x="322" y="30" width="122" height="26" rx="3" class="box-proc"/><text x="383" y="48" text-anchor="middle" class="svg-small">학습</text><rect x="454" y="30" width="122" height="26" rx="3" class="box-proc"/><text x="515" y="48" text-anchor="middle" class="svg-small">학습</text><rect x="586" y="30" width="122" height="26" rx="3" class="box-proc"/><text x="647" y="48" text-anchor="middle" class="svg-small">학습</text><text x="4" y="80" class="svg-text">2회</text><rect x="58" y="62" width="122" height="26" rx="3" class="box-proc"/><text x="119" y="80" text-anchor="middle" class="svg-small">학습</text><rect x="190" y="62" width="122" height="26" rx="3" class="box-held"/><text x="251" y="80" text-anchor="middle" class="svg-held">뺌 (평가)</text><rect x="322" y="62" width="122" height="26" rx="3" class="box-proc"/><text x="383" y="80" text-anchor="middle" class="svg-small">학습</text><rect x="454" y="62" width="122" height="26" rx="3" class="box-proc"/><text x="515" y="80" text-anchor="middle" class="svg-small">학습</text><rect x="586" y="62" width="122" height="26" rx="3" class="box-proc"/><text x="647" y="80" text-anchor="middle" class="svg-small">학습</text><text x="4" y="112" class="svg-text">3회</text><rect x="58" y="94" width="122" height="26" rx="3" class="box-proc"/><text x="119" y="112" text-anchor="middle" class="svg-small">학습</text><rect x="190" y="94" width="122" height="26" rx="3" class="box-proc"/><text x="251" y="112" text-anchor="middle" class="svg-small">학습</text><rect x="322" y="94" width="122" height="26" rx="3" class="box-held"/><text x="383" y="112" text-anchor="middle" class="svg-held">뺌 (평가)</text><rect x="454" y="94" width="122" height="26" rx="3" class="box-proc"/><text x="515" y="112" text-anchor="middle" class="svg-small">학습</text><rect x="586" y="94" width="122" height="26" rx="3" class="box-proc"/><text x="647" y="112" text-anchor="middle" class="svg-small">학습</text><text x="4" y="144" class="svg-text">4회</text><rect x="58" y="126" width="122" height="26" rx="3" class="box-proc"/><text x="119" y="144" text-anchor="middle" class="svg-small">학습</text><rect x="190" y="126" width="122" height="26" rx="3" class="box-proc"/><text x="251" y="144" text-anchor="middle" class="svg-small">학습</text><rect x="322" y="126" width="122" height="26" rx="3" class="box-proc"/><text x="383" y="144" text-anchor="middle" class="svg-small">학습</text><rect x="454" y="126" width="122" height="26" rx="3" class="box-held"/><text x="515" y="144" text-anchor="middle" class="svg-held">뺌 (평가)</text><rect x="586" y="126" width="122" height="26" rx="3" class="box-proc"/><text x="647" y="144" text-anchor="middle" class="svg-small">학습</text><text x="4" y="176" class="svg-text">5회</text><rect x="58" y="158" width="122" height="26" rx="3" class="box-proc"/><text x="119" y="176" text-anchor="middle" class="svg-small">학습</text><rect x="190" y="158" width="122" height="26" rx="3" class="box-proc"/><text x="251" y="176" text-anchor="middle" class="svg-small">학습</text><rect x="322" y="158" width="122" height="26" rx="3" class="box-proc"/><text x="383" y="176" text-anchor="middle" class="svg-small">학습</text><rect x="454" y="158" width="122" height="26" rx="3" class="box-proc"/><text x="515" y="176" text-anchor="middle" class="svg-small">학습</text><rect x="586" y="158" width="122" height="26" rx="3" class="box-held"/><text x="647" y="176" text-anchor="middle" class="svg-held">뺌 (평가)</text><text x="4" y="240" class="svg-text">한 회</text><rect x="58" y="212" width="142" height="46" rx="3" class="box-proc"/><text x="129" y="231" text-anchor="middle" class="svg-text svg-b">학습 (train)</text><text x="129" y="248" text-anchor="middle" class="svg-small">가짜 4종 + Zeroth 진짜</text><line x1="202" y1="235" x2="213" y2="235" class="arrow"/><rect x="216" y="212" width="126" height="46" rx="3" class="box-proc"/><text x="279" y="231" text-anchor="middle" class="svg-text svg-b">임계값 고정 (dev)</text><text x="279" y="248" text-anchor="middle" class="svg-small">dev 의 EER 지점</text><line x1="344" y1="235" x2="355" y2="235" class="arrow"/><rect x="358" y="212" width="184" height="46" rx="3" class="box-proc"/><text x="450" y="231" text-anchor="middle" class="svg-text svg-b">채점 (eval)</text><text x="450" y="248" text-anchor="middle" class="svg-small">뺀 1종의 가짜와 진짜, 코퍼스별</text><line x1="544" y1="235" x2="555" y2="235" class="arrow"/><rect x="558" y="212" width="154" height="46" rx="3" class="box-proc"/><text x="635" y="231" text-anchor="middle" class="svg-text svg-b">순위 값</text><text x="635" y="248" text-anchor="middle" class="svg-small">조건 안 균형 오류율 평균</text></svg><figcaption>생성기 하나씩 빼기. 회마다 생성기 4종으로 학습하고, 뺀 1종의 가짜를 처음 보는 생성기로 채점한다. 아래 줄은 한 회의 진행.</figcaption></figure>
       <ol class="plain">
         <li><strong>생성기 하나씩 빼기.</strong> 생성기 5종 중 4종과 Zeroth 진짜로 학습하고, 뺀 1종을 평가한다. 5번 반복해 모든 생성기가 한 번씩 &quot;처음 보는 생성기&quot; 가 된다. 5종 전부로 학습한 모델도 함께 낸다.</li>
         <li><strong>임계값은 dev 에서 고정.</strong> dev 의 진짜와 학습 생성기 가짜 사이의 EER 지점을 임계값으로 쓴다. eval 과 FLEURS 는 임계값에 쓰지 않는다.</li>
